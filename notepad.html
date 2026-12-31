@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Online Notepad - Free Text Editor</title>
+<style>body{font-family:Arial,sans-serif;background:#f1f5f9;margin:0;padding:20px}.box{max-width:900px;margin:auto;background:#fff;padding:24px;border-radius:14px;box-shadow:0 5px 25px #0001}h1{color:#0b1220}textarea{width:100%;height:420px;padding:14px;font-size:16px;border:1px solid #cbd5e1;border-radius:10px;box-sizing:border-box}button{background:#ff6100;color:#fff;border:0;border-radius:999px;padding:12px 22px;font-size:15px;cursor:pointer;margin:10px 6px 0 0}#stats{color:#475569;margin-top:12px;font-size:14px}</style></head>
+<body><div class="box"><h1>Online Notepad</h1><p>Write, edit and save your notes online for free. Your text is auto-saved in your browser.</p>
+<textarea id="t" placeholder="Start typing here..."></textarea>
+<div><button onclick="save()">Save as .txt</button><button onclick="copyText()">Copy</button><button onclick="clearText()">Clear</button></div>
+<div id="stats"></div><p style="font-size:12px;color:#64748b">🔒 Your notes stay in your browser and are never uploaded to our servers.</p></div>
+<script>const t=document.getElementById('t'),s=document.getElementById('stats');t.value=localStorage.getItem('notepad')||'';
+function upd(){const v=t.value;localStorage.setItem('notepad',v);const w=v.trim()?v.trim().split(/\s+/).length:0;s.textContent=`Words: ${w} | Characters: ${v.length} | Lines: ${v?v.split('\n').length:0}`}
+t.addEventListener('input',upd);upd();
+function save(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t.value],{type:'text/plain'}));a.download='notepad.txt';a.click()}
+function copyText(){navigator.clipboard.writeText(t.value);alert('Copied!')}
+function clearText(){if(confirm('Clear all text?')){t.value='';upd()}}</script></body></html>
